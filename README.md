@@ -1,4 +1,4 @@
-# ai-skills
+# AI Skills
 
 [Agent Skills](https://agentskills.io) for coding agents: Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, OpenCode. Every skill is written in this repository and follows the open Agent Skills specification: one folder per skill under `skills/<name>/`, holding a `SKILL.md` and optional bundled files.
 
