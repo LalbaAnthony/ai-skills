@@ -61,6 +61,14 @@
             "skills": [
                 "./skills/project-report"
             ]
+        },
+        {
+            "name": "documentation",
+            "description": "Documentation conventions for coding agents",
+            "source": "./",
+            "skills": [
+                "./skills/adr"
+            ]
         }
     ]
 }
