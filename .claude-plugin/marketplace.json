@@ -69,6 +69,14 @@
             "skills": [
                 "./skills/adr"
             ]
+        },
+        {
+            "name": "markdown",
+            "description": "Markdown conversion into other document formats",
+            "source": "./",
+            "skills": [
+                "./skills/md-to-docx"
+            ]
         }
     ]
 }
