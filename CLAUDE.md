@@ -32,7 +32,7 @@ git config core.hooksPath .githooks                                     # enable
 - A new skill must be added to exactly one plugin's `skills` array; the tests fail on unlisted folders under `skills/` and on a skill listed twice.
 - Skill frontmatter uses standard fields only (`name`, `description`, optional `license`, `compatibility`, `metadata`, `allowed-tools`), `license: MIT`. No agent-specific tool names in skill bodies. Bundled helpers go in `scripts/`, `references/`, `assets/` inside the skill, preferably Python or Node for Windows compatibility. Keep `SKILL.md` under 500 lines.
 - Run `node .github/scripts/checks.mjs tests` after editing `marketplace.json` or a skill. Fixture tests use placeholder names (`plugin-a`, `skill-a`, ...) and never reference real plugins or skills, so the catalog can change without touching a test.
-- The README is intentionally generic: do not list specific skills or plugins in it.
+- The README's Plugins table lists every plugin and skill, each row with the `/plugin install <plugin> --marketplace LalbaAnthony/ai-skills` line of its plugin: update it whenever a skill or plugin is added, renamed or removed. `claude plugin validate .` reports a plugin without an install line only as advice, so the `marketplace` check does not fail on a missing row.
 - Line endings: LF everywhere (`.gitattributes`).
 - Commits follow Conventional Commits `type(scope): summary`, scope being the top-level folder (`skills`, `tests`, `template`) or `repo` for root files, `.claude-plugin/` and `.github/`.
 

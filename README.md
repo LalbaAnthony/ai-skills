@@ -12,6 +12,20 @@ npx skills add LalbaAnthony/ai-skills --list
 
 Lists every skill with its description, grouped by plugin.
 
+## Plugins
+
+| Plugin          | Skill                | What it does                                                                             | Install in Claude Code                                               |
+| --------------- | -------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `agents`        | `agent-instructions` | Create or reconcile AGENTS.md, CLAUDE.md and GEMINI.md against the code                  | `/plugin install agents --marketplace LalbaAnthony/ai-skills`        |
+| `ci`            | `github-actions`     | Name and split GitHub Actions workflows into `*.flow.yml` and reusable `*.inc.yml`       | `/plugin install ci --marketplace LalbaAnthony/ai-skills`            |
+| `communication` | `project-report`     | Status reports, delivery notes and handoffs for clients, project managers and developers | `/plugin install communication --marketplace LalbaAnthony/ai-skills` |
+| `docker`        | `docker-project`     | Docker Compose conventions for services, with dev and prod profiles                      | `/plugin install docker --marketplace LalbaAnthony/ai-skills`        |
+| `documentation` | `adr`                | Write, amend and supersede Architecture Decision Records                                 | `/plugin install documentation --marketplace LalbaAnthony/ai-skills` |
+| `email`         | `outlook-msg`        | Read, convert and analyze Outlook `.msg` files and their attachments                     | `/plugin install email --marketplace LalbaAnthony/ai-skills`         |
+| `frontend`      | `ui-affordance`      | Audit and fix the affordance of web user interfaces                                      | `/plugin install frontend --marketplace LalbaAnthony/ai-skills`      |
+| `markdown`      | `md-to-docx`         | Convert Markdown into Word documents through the md2 API                                 | `/plugin install markdown --marketplace LalbaAnthony/ai-skills`      |
+| `typescript`    | `typescript-strict`  | Strict TypeScript conventions for Node and Vite projects                                 | `/plugin install typescript --marketplace LalbaAnthony/ai-skills`    |
+
 ## Install
 
 ### Claude Code
@@ -117,7 +131,8 @@ ai-skills/
 
    A skill belongs to exactly one plugin; a skill that no plugin lists fails the tests.
 
-3. Try it locally, run the checks, open a pull request.
+3. Add a row for the skill to the [Plugins](#plugins) table, with the `/plugin install <plugin> --marketplace LalbaAnthony/ai-skills` line of its plugin.
+4. Try it locally, run the checks, open a pull request.
 
 ### Portability rules
 
@@ -144,7 +159,7 @@ node .github/scripts/checks.mjs              # all checks
 node .github/scripts/checks.mjs tests        # one check: tests, marketplace or discovery
 ```
 
-`tests` runs `tests/catalog.test.mjs`, which checks the repository against the rules above: every plugin lists its skills under `./skills/`, every skill belongs to exactly one plugin and has a valid `SKILL.md`, every folder of `skills/` is listed, and no other `SKILL.md` exists. Its fixture tests use placeholder names, so adding or removing a skill never requires updating a test. `marketplace` runs `claude plugin validate .` and `discovery` runs `npx skills add . --list`, both through `npx` at the versions pinned in `.github/scripts/checks.mjs`. CI runs the three checks on every push and pull request to `main`.
+`tests` runs `tests/catalog.test.mjs`, which checks the repository against the rules above: every plugin lists its skills under `./skills/`, every skill belongs to exactly one plugin and has a valid `SKILL.md`, every folder of `skills/` is listed, and no other `SKILL.md` exists. Its fixture tests use placeholder names, so adding or removing a skill never requires updating a test. `marketplace` runs `claude plugin validate .`, which also reports any plugin that has no install line in this README, as advice that does not fail the check. `discovery` runs `npx skills add . --list`, both through `npx` at the versions pinned in `.github/scripts/checks.mjs`. CI runs the three checks on every push and pull request to `main`.
 
 To run them locally through git hooks (`tests` before each commit, all three before each push), enable the hooks once per clone:
 
@@ -156,7 +171,7 @@ git config core.hooksPath .githooks
 
 ### Remove a skill
 
-Delete `skills/<name>/`, remove `"./skills/<name>"` from its plugin in `.claude-plugin/marketplace.json`, and delete the plugin entry if its `skills` array becomes empty.
+Delete `skills/<name>/`, remove `"./skills/<name>"` from its plugin in `.claude-plugin/marketplace.json` and its row from the [Plugins](#plugins) table, and delete the plugin entry if its `skills` array becomes empty.
 
 ## License
 
