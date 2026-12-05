@@ -78,6 +78,14 @@
             "skills": [
                 "./skills/md-to-docx"
             ]
+        },
+        {
+            "name": "git",
+            "description": "Git conventions for coding agents",
+            "source": "./",
+            "skills": [
+                "./skills/commit-message"
+            ]
         }
     ]
 }

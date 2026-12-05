@@ -26,6 +26,7 @@ Lists every skill with its description, grouped by plugin.
 | `frontend`      | `ui-design`          | Deliberate visual design for web interfaces, persisted in DESIGN.md and code tokens      | `/plugin install frontend --marketplace LalbaAnthony/ai-skills`      |
 | `markdown`      | `md-to-docx`         | Convert Markdown into Word documents through the md2 API                                 | `/plugin install markdown --marketplace LalbaAnthony/ai-skills`      |
 | `typescript`    | `typescript-strict`  | Strict TypeScript conventions for Node and Vite projects                                 | `/plugin install typescript --marketplace LalbaAnthony/ai-skills`    |
+| `git`           | `commit-message`     | One-line Conventional Commits message for a diff or the pending changes                  | `/plugin install git --marketplace LalbaAnthony/ai-skills`           |
 
 ## Install
 
