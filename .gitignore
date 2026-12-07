@@ -1,2 +1,5 @@
 # Log files (vs-code crash logs, etc.)
 *.log
+
+# Python bytecode caches, written when the skill tests run
+__pycache__/
