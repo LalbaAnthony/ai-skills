@@ -73,9 +73,10 @@
         },
         {
             "name": "markdown",
-            "description": "Markdown conversion into other document formats",
+            "description": "Markdown conversion to and from other document formats",
             "source": "./",
             "skills": [
+                "./skills/any-to-md",
                 "./skills/md-to-docx"
             ]
         },
