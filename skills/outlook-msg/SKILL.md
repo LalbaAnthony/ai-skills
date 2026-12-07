@@ -1,6 +1,7 @@
 ---
 name: outlook-msg
 description: Read, convert and analyze Outlook .msg files (emails, email threads, meeting invites, embedded/forwarded messages and their attachments). Use this skill whenever a .msg file is uploaded or mentioned, whenever the user wants to summarize, search, triage, translate or answer questions about Outlook emails exported as .msg, or wants to extract attachments from them — even if they don't say "convert". A .msg is a binary OLE container, not text, so never cat it or guess its content; run the bundled converter first.
+license: MIT
 ---
 
 # Outlook .msg reader
